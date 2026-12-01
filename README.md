@@ -87,13 +87,13 @@
 Создайте локальный файл окружения из примера и при необходимости замените значения:
 
 ```sh
-cp .env.example .env
+cp config/.env.example .env
 ```
 
 Из корня репозитория запустите PostgreSQL, миграции и API:
 
 ```sh
-docker compose --env-file .env -f deploy/docker-compose.yaml up --build
+./scripts/run.sh
 ```
 
-PostgreSQL проходит healthcheck перед запуском миграций, а API стартует только после их успешного завершения. Состояние API можно проверить по адресу `http://localhost:8080/health`.
+Скрипт запускает `deploy/docker-compose.yaml`. PostgreSQL проходит healthcheck перед запуском миграций, а API стартует только после их успешного завершения. Состояние API можно проверить по адресу `http://localhost:8080/health`.
