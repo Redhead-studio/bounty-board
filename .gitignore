@@ -3,3 +3,5 @@ models.md
 .env
 !.env.example
 
+config.yaml
+!config.example.yaml
